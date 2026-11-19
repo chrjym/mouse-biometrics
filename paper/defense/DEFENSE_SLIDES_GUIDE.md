@@ -137,7 +137,7 @@ I found these while checking the manuscript against the data. **I have not chang
   | Splits | all four | all four |
   | Best setting | highest accuracy, counts of all four splits added | same |
 
-- **On-slide text:** Experiment 1's graphs show each sensitivity's own accuracy; Experiment 2's add each setting's counts to the ones before it (running total). The confusion matrix of each experiment adds the counts of every setting.
+- **On-slide text:** The graphs show each setting's own accuracy (each sensitivity in Experiment 1, each number of sessions in Experiment 2). The confusion matrix of each experiment adds the counts of every setting.
 - **Say:** "Experiment 1 fixes strictness, Experiment 2 uses it to decide how many sessions a profile needs. Those two values are passed on to the feature extraction."
 
 ---
