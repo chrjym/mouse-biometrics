@@ -1,9 +1,11 @@
+# Experiment notebook (experiment_earl/notebooks/earl_simulation.ipynb)
+numpy
 pandas
-pyarrow
-shapely
+pyyaml
 matplotlib
+matplotlib-inline<0.2   # with the system matplotlib 3.6; newer versions break notebook plots
+numba
 jupyter
 ipykernel
-scikit-learn
-numba
-pyyaml
+# Defense slides (paper/defense/make_*.py)
+python-pptx

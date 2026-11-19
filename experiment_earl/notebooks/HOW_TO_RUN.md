@@ -4,8 +4,8 @@
 runs, accuracy, the best setting per split, the sensitivity sweep and the adviser's experiments 1 and 2. You set
 everything in one cell and press **Run All**. It writes **CSV files**, plus the two figures of experiments 1 and 2.
 
-It replaces the Python scripts in `experiment_earl/src/` (adviser, 2026-10-26) and gives the same results: on a
-small test every CSV was identical to the scripts' output.
+It replaced the Python scripts that were in `experiment_earl/src/` (adviser, 2026-10-26; they are still on the
+`chrjym1` branch) and gives the same results: on a small test every CSV was identical to the scripts' output.
 
 ## Contents
 
