@@ -183,6 +183,18 @@ For the fixed `splits` of `config.yaml` (only the users are drawn from `seed`), 
 
 Outputs, in `runs/<hash>/sweep/`: `confusion.csv` (one row per split, library size and sensitivity, with session- and user-level counts and the users drawn), `parts/` (one CSV per finished split, reused on a rerun; delete it after a code change), `config.yaml`, and from 14 `accuracy_vs_sensitivity.png`, `accuracy_heatmap.png`, `far_frr.png`, `confusion_matrices.png`. 13 also writes `user_confusion.csv`.
 
+### L. Data points per session
+
+How many recorded mouse events (rows of a raw session file) a session has, per user, and how many the sessions of one experiment hold (the notebook's draw, every split of `config.yaml`). Reads only the raw files (~20 s). Details: [docs/20_count_datapoints.md](docs/20_count_datapoints.md).
+
+```bash
+.venv/bin/python experiment_earl/src/20_count_datapoints.py                       # config.yaml's settings
+.venv/bin/python experiment_earl/src/20_count_datapoints.py 19399f                # seed and labels_file of runs/19399f/
+.venv/bin/python experiment_earl/src/20_count_datapoints.py 19399f --sessions 5   # sessions read at 5 per user
+```
+
+Outputs, in `runs/datapoints/` (rewritten each time): `sessions.csv` (every session file: data points, glitch and scroll rows, usable points, duration, `is_illegal`, `in_pool`), `users.csv` (per user over the pool), `used_seed<seed>_k<k>.csv` (every session one split reads: profile, legitimate test, impostor test). On `19399f`: median 1,239 data points per session; experiment 1 reads 33 sessions = 67,302 data points (13 distinct = 29,628).
+
 ## 4. Where the results are
 
 ```
