@@ -227,7 +227,7 @@ experiment_earl/runs/
     │   ├── confusion.csv                 per split, library size and sensitivity      (6)
     │   ├── user_confusion.csv            the same per legitimate user                 (6)
     │   └── parts/, config.yaml           finished splits and the sweep's settings     (6)
-    ├── experiments/                      exp1/exp2: _points.csv (per split and point: counts, running totals),
+    ├── experiments/                      exp1/exp2: _points.csv (per split and point: counts, own and running-total accuracies),
     │                                     _overall.csv (all splits per point, best = True), _confusion.csv, .png  (9)
     └── strokes/                          <user>/<session>.csv (one row per stroke), <session>_points.csv, all_strokes.csv,
                                           sessions.csv (one row per session)                                  (10)

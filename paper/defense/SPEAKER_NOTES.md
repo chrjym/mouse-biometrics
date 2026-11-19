@@ -50,7 +50,7 @@ Every "Say:" line from `DEFENSE_SLIDES_GUIDE.md`, in slide order. Slides without
 
 ### Slide R3: Experiment 1, accuracy per sensitivity
 
-*(To pre-empt a question)* "The curves are running totals, so the legitimate curve does not touch 1.0 at sensitivity 1.00 even though every legitimate session is accepted there."
+*(To pre-empt a question)* "Each point is that sensitivity on its own, so the curves jump around 0.05 to 0.10: below that nobody gets in, above it everybody does. The arrow marks the best sensitivity."
 
 ### Slide R4: Experiment 1, best sensitivity = 0.05
 

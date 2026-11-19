@@ -137,7 +137,7 @@ I found these while checking the manuscript against the data. **I have not chang
   | Splits | all four | all four |
   | Best setting | highest accuracy, counts of all four splits added | same |
 
-- **On-slide text:** For the graphs, each setting's counts are added to the ones before it (running total), and the confusion matrix of each experiment is the total at its last setting.
+- **On-slide text:** Experiment 1's graphs show each sensitivity's own accuracy; Experiment 2's add each setting's counts to the ones before it (running total). The confusion matrix of each experiment adds the counts of every setting.
 - **Say:** "Experiment 1 fixes strictness, Experiment 2 uses it to decide how many sessions a profile needs. Those two values are passed on to the feature extraction."
 
 ---
@@ -197,7 +197,7 @@ I found these while checking the manuscript against the data. **I have not chang
   - Legitimate accuracy **rises** with sensitivity; impostor accuracy **falls**, because a looser tolerance lets more strokes of *any* user match
   - Best for impostors: **0.05**, the highest sensitivity where all 11 impostor sessions are still rejected
   - Best for legitimate users: **1.00**, where all 11 legitimate sessions are accepted (but so are all 11 impostors)
-- **Say (to pre-empt a question):** "The curves are running totals, so the legitimate curve does not touch 1.0 at sensitivity 1.00 even though every legitimate session is accepted there."
+- **Say (to pre-empt a question):** "Each point is that sensitivity on its own, so the curves jump around 0.05 to 0.10: below that nobody gets in, above it everybody does. The arrow marks the best sensitivity."
 
 ### Slide R4: Experiment 1, best sensitivity = 0.05
 
