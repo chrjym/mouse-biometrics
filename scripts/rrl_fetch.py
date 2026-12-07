@@ -147,6 +147,13 @@ def normalize_string(text: str) -> str:
     return text
 
 
+def url_hostname(url: str) -> str:
+    try:
+        return (urllib.parse.urlparse(url).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
 def normalize_doi(doi: Optional[str]) -> Optional[str]:
     """
     Normalizes DOIs by lowercasing, stripping leading URLs/prefixes
@@ -597,7 +604,7 @@ def fetch_google_scholar_serpapi(query: str, limit: int = 15, api_key: Optional[
             year = year_match.group(1) if year_match else ""
 
             doi = None
-            if "doi.org/" in link:
+            if url_hostname(link) in {"doi.org", "dx.doi.org"}:
                 doi = link
 
             results.append(make_record(
@@ -1494,20 +1501,30 @@ def parse_manual_line(line: str) -> Optional[dict]:
     if not cleaned or cleaned.startswith("#"):
         return None
 
-    tag_base = "Manual Import"
-    if cleaned.lower().startswith("rg:"):
+    explicit_researchgate = cleaned.lower().startswith("rg:")
+    if explicit_researchgate:
         tag_base = "ResearchGate"
         cleaned = cleaned[3:].strip()
     elif cleaned.lower().startswith("pej:"):
         tag_base = "ejournals.ph"
         cleaned = cleaned[4:].strip()
-    elif "researchgate.net" in cleaned.lower():
+    else:
+        tag_base = "Manual Import"
+
+    host = url_hostname(cleaned)
+    is_researchgate_url = host == "researchgate.net" or host.endswith(".researchgate.net")
+    is_ejournals_url = host == "ejournals.ph" or host.endswith(".ejournals.ph")
+    if tag_base == "Manual Import" and is_researchgate_url:
         tag_base = "ResearchGate"
-    elif "ejournals.ph" in cleaned.lower():
+    elif tag_base == "Manual Import" and is_ejournals_url:
         tag_base = "ejournals.ph"
 
     # ResearchGate publication slug: /publication/<id>_<Title_Words>
-    rg_match = re.search(r"/publication/\d+_([A-Za-z0-9_\-\.%]+)", cleaned)
+    rg_match = (
+        re.search(r"/publication/\d+_([A-Za-z0-9_\-\.%]+)", cleaned)
+        if explicit_researchgate or is_researchgate_url
+        else None
+    )
     if rg_match:
         raw_slug = rg_match.group(1)
         extracted_title = urllib.parse.unquote(raw_slug).replace("_", " ").strip()
