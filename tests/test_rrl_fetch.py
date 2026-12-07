@@ -17,6 +17,7 @@ import os
 import sys
 import tempfile
 import unittest
+import urllib.parse
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -131,6 +132,12 @@ class TestManualImportParsing(unittest.TestCase):
         self.assertEqual(parsed["content"], "Mouse Trajectory Analysis for Continuous Authentication")
         self.assertEqual(parsed["tag_base"], "ResearchGate")
 
+    def test_parse_manual_line_rejects_researchgate_host_lookalikes(self):
+        url = "https://example.com/researchgate.net/publication/345678901_Fake_Paper"
+        parsed = rrl.parse_manual_line(url)
+        self.assertEqual(parsed["kind"], "url")
+        self.assertEqual(parsed["tag_base"], "Manual Import")
+
     def test_parse_manual_line_ejournals_ph(self):
         url = "https://ejournals.ph/article.php?id=12345"
         parsed = rrl.parse_manual_line(url)
@@ -193,7 +200,11 @@ class TestManualImportParsing(unittest.TestCase):
         links = rrl.get_manual_search_links(['"mouse dynamics"'])
         self.assertTrue(len(links) >= 3)
         urls = [url for _, url in links]
-        self.assertTrue(any("researchgate.net" in u for u in urls))
+        self.assertTrue(any(
+            urllib.parse.urlparse(url).hostname == "www.google.com"
+            and urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get("q") == ["site:researchgate.net mouse dynamics"]
+            for url in urls
+        ))
         self.assertTrue(any("ejournals.ph" in u for u in urls))
         self.assertTrue(any("herdin.ph" in u for u in urls))
 
@@ -488,6 +499,20 @@ class TestConnectorsMocked(unittest.TestCase):
             self.assertEqual(rrl.fetch_ieee("test", api_key=None), [])
             self.assertEqual(rrl.fetch_core("test", api_key=None), [])
             self.assertEqual(rrl.fetch_google_scholar_serpapi("test", api_key=None), [])
+
+    @patch("example_rrl_fetch.safe_urlopen")
+    def test_google_scholar_only_accepts_doi_resolver_hosts(self, mock_urlopen):
+        response = {
+            "organic_results": [
+                {"title": "Lookalike DOI", "link": "https://example.com/doi.org/10.1000/fake"},
+                {"title": "Valid DOI", "link": "https://doi.org/10.1000/valid"},
+            ]
+        }
+        mock_urlopen.return_value = json.dumps(response).encode("utf-8")
+
+        results = rrl.fetch_google_scholar_serpapi("mouse", api_key="test-key")
+        self.assertIsNone(results[0]["doi"])
+        self.assertEqual(results[1]["doi"], "10.1000/valid")
 
     @patch("example_rrl_fetch.safe_urlopen")
     def test_fetch_springer_with_key(self, mock_urlopen):

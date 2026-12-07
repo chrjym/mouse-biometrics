@@ -1,0 +1,9 @@
+pandas
+pyarrow
+shapely
+matplotlib
+jupyter
+ipykernel
+scikit-learn
+numba
+pyyaml
